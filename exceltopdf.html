@@ -1,0 +1,1381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leads into PDF by Aarya SoftEx</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <style>
+    /* ========== Design tokens ========== */
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-soft-2: #dbeafe;
+      --success: #16a34a;
+      --success-hover: #15803d;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --gray-900: #0f172a;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --border: #e5e9f0;
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+      --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+      /* Layout */
+      --sidebar-w: 320px;
+      --gap: 20px;
+    }
+
+    /* ========== Reset & base ========== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: #000;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      color: var(--gray-900);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 1rem;
+    }
+
+    h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gray-500);
+    }
+
+    /* ========== Page shell ========== */
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 4px 4px 16px;
+      flex-wrap: wrap;
+    }
+
+    .app-header .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-header .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .app-header .subtitle {
+      font-size: 12px;
+      color: var(--gray-500);
+      margin-top: 2px;
+    }
+
+    /* ========== Layout grid ========== */
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) 1fr;
+      gap: var(--gap);
+      align-items: start;
+    }
+
+    /* ========== Buttons ========== */
+    .btn,
+    button.btn,
+    button:not(.unstyled) {
+      --bg: var(--primary);
+      --bg-hover: var(--primary-hover);
+      --fg: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--bg-hover);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      --bg: var(--surface);
+      --bg-hover: var(--gray-100);
+      --fg: var(--gray-700);
+      border-color: var(--border);
+    }
+
+    button.success {
+      --bg: var(--success);
+      --bg-hover: var(--success-hover);
+    }
+
+    button.danger {
+      --bg: var(--danger);
+      --bg-hover: var(--danger-hover);
+    }
+
+    button.ghost {
+      --bg: transparent;
+      --bg-hover: var(--gray-100);
+      --fg: var(--gray-600);
+      padding: 6px 8px;
+    }
+
+    button.block {
+      width: 100%;
+    }
+
+    /* ========== Cards ========== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    /* ========== Sidebar ========== */
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      max-height: calc(100vh - 40px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-scroll {
+      overflow-y: auto;
+      padding: 16px;
+      flex: 1;
+    }
+
+    /* Upload zone */
+    .upload-zone {
+      display: block;
+      border: 2px dashed var(--primary);
+      border-radius: var(--radius);
+      padding: 22px 16px;
+      text-align: center;
+      background: var(--primary-soft);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .upload-zone:hover {
+      background: var(--primary-soft-2);
+      transform: translateY(-1px);
+    }
+
+    .upload-zone.dragover {
+      background: var(--primary-soft-2);
+      border-color: var(--primary-hover);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .upload-zone .upload-icon {
+      font-size: 28px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .upload-zone .upload-title {
+      font-weight: 600;
+      color: var(--gray-800);
+      margin: 0;
+    }
+
+    .upload-zone .upload-hint {
+      margin: 4px 0 0;
+      color: var(--gray-500);
+      font-size: 12px;
+    }
+
+    /* File list */
+    .select-all-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0 8px;
+      font-size: 13px;
+      color: var(--gray-600);
+    }
+
+    .select-all-row .count-badge {
+      margin-left: auto;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .file-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+      user-select: none;
+    }
+
+    .file-item:hover {
+      background: var(--gray-50);
+      border-color: var(--gray-300);
+    }
+
+    .file-item.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+    }
+
+    .file-item .file-icon {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      background: var(--gray-100);
+      color: var(--gray-500);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+    }
+
+    .file-item.active .file-icon {
+      background: var(--primary);
+      color: white;
+    }
+
+    .file-item .file-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .file-item .file-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-800);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-item .file-meta {
+      font-size: 11px;
+      color: var(--gray-500);
+      margin-top: 2px;
+    }
+
+    .file-item .remove-btn {
+      background: transparent;
+      color: var(--gray-400);
+      padding: 6px 8px;
+      margin: 0;
+      font-size: 13px;
+      border-radius: 6px;
+    }
+
+    .file-item .remove-btn:hover {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    /* Checkbox styling */
+    input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 4px;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      transition: background var(--transition), border-color var(--transition);
+      background: var(--surface);
+    }
+
+    input[type="checkbox"]:hover {
+      border-color: var(--primary);
+    }
+
+    input[type="checkbox"]:checked {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 0px;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    input[type="checkbox"]:indeterminate {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    input[type="checkbox"]:indeterminate::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 6px;
+      width: 8px;
+      height: 2px;
+      background: white;
+    }
+
+    /* Bulk actions */
+    .bulk-actions {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .bulk-actions h4 {
+      margin-bottom: 4px;
+    }
+
+    .bulk-hint {
+      font-size: 12px;
+      color: var(--gray-500);
+      margin: 0 0 12px;
+    }
+
+    .bulk-actions button {
+      margin-bottom: 8px;
+    }
+
+    /* ========== Main panel ========== */
+    .main-panel {
+      min-height: 60vh;
+    }
+
+    .file-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .file-title-bar .title-block h3 {
+      font-size: 1.05rem;
+      word-break: break-all;
+    }
+
+    .row-count {
+      color: var(--gray-500);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Column toggle */
+    .column-toggle {
+      margin: 0;
+      padding: 14px 20px;
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .column-toggle h4 {
+      margin-bottom: 10px;
+    }
+
+    .column-checkboxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .column-checkboxes label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--gray-700);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .column-checkboxes label:hover {
+      border-color: var(--primary);
+    }
+
+    /* Data table */
+    .table-wrapper {
+      padding: 16px 20px 20px;
+    }
+
+    .table-scroll {
+      max-height: 60vh;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table th {
+      background: var(--gray-50);
+      color: var(--gray-700);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .data-table tbody tr:nth-child(even) {
+      background: var(--gray-50);
+    }
+
+    .data-table tbody tr:hover {
+      background: var(--primary-soft);
+    }
+
+    .data-table td[contenteditable="true"]:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      background: white !important;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      color: var(--gray-500);
+      padding: 80px 24px;
+    }
+
+    .empty-state .empty-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+    }
+
+    .empty-state h3 {
+      color: var(--gray-700);
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--gray-900);
+      color: white;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--transition), transform var(--transition);
+      z-index: 1000;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 48px);
+    }
+
+    .toast::before {
+      content: "✓";
+      background: var(--success);
+      color: white;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden-file-input {
+      display: none;
+    }
+
+    /* Mobile sidebar toggle (visible only on small screens) */
+    .mobile-toggle {
+      display: none;
+      margin: 0 0 12px;
+    }
+
+    /* ========== Responsive breakpoints ========== */
+    /* Tablet */
+    @media (max-width: 1024px) {
+      :root {
+        --sidebar-w: 280px;
+        --gap: 16px;
+      }
+
+      .page {
+        padding: 16px;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .page {
+        padding: 12px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .sidebar-scroll {
+        max-height: 70vh;
+      }
+
+      .file-title-bar {
+        padding: 14px 16px;
+      }
+
+      .column-toggle {
+        padding: 12px 16px;
+      }
+
+      .table-wrapper {
+        padding: 12px 16px 16px;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      .toolbar button {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .sidebar.collapsed .sidebar-scroll {
+        display: none;
+      }
+
+      .toast {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        justify-content: center;
+      }
+    }
+
+    /* Very small phones */
+    @media (max-width: 420px) {
+      .app-header h1 {
+        font-size: 1.1rem;
+      }
+
+      .file-item {
+        padding: 8px 10px;
+      }
+
+      .column-checkboxes label {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Custom scrollbar (webkit) */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gray-300);
+      border-radius: 999px;
+      border: 2px solid var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gray-400);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="app-header">
+      <div class="brand">
+
+        <div>
+          <h1>Leads Generate by Aarya SoftEx</h1>
+          <div class="subtitle">Upload, edit & export multiple lead sheets in one click</div>
+        </div>
+      </div>
+      <button class="secondary mobile-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i> Files
+      </button>
+    </header>
+
+    <div class="layout">
+      <!-- Sidebar: file list + bulk actions -->
+      <aside class="card sidebar" id="sidebar">
+        <div class="sidebar-scroll">
+          <label class="upload-zone" id="uploadZone">
+            <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+            <p class="upload-title">Click or drop files here</p>
+            <p class="upload-hint">Multiple .csv / .xlsx / .xls files supported</p>
+            <input type="file" id="fileUpload" class="hidden-file-input" accept=".csv, .xlsx, .xls" multiple />
+          </label>
+
+          <div id="fileListSection" style="display:none;">
+            <div class="select-all-row">
+              <input type="checkbox" id="selectAllFiles" />
+              <label for="selectAllFiles" style="cursor:pointer;font-weight:600;">Select All</label>
+              <span class="count-badge" id="selectedCount">0/0</span>
+            </div>
+            <ul class="file-list" id="fileList"></ul>
+
+            <div class="bulk-actions">
+              <h4>One-Click Bulk Download</h4>
+              <p class="bulk-hint">Each selected file downloads as its own separate file.</p>
+              <button class="success block" id="bulkXlsBtn">
+                <i class="fas fa-file-excel"></i> Download Selected as XLS
+              </button>
+              <button class="success block" id="bulkPdfBtn">
+                <i class="fas fa-file-pdf"></i> Download Selected as PDF
+              </button>
+              <button class="secondary block" id="bulkRemoveBtn" style="margin-top:6px;">
+                <i class="fas fa-trash"></i> Remove Selected
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main panel: active file view -->
+      <main class="card main-panel" id="mainPanel">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon"><i class="fas fa-folder-open"></i></div>
+          <h3>No file selected</h3>
+          <p>Upload files on the left, then click any file to edit and export it.</p>
+        </div>
+
+        <div id="fileEditor" style="display:none;">
+          <div class="file-title-bar">
+            <div class="title-block">
+              <h3 id="activeFileName"></h3>
+              <div class="row-count" id="activeFileMeta"></div>
+            </div>
+            <div class="toolbar">
+              <button id="exportCSVButton" class="success"><i class="fas fa-file-excel"></i> Export XLS</button>
+              <button id="exportPDFButton"><i class="fas fa-file-pdf"></i> Export PDF</button>
+              <button id="exportPrintPDFButton" class="secondary"><i class="fas fa-print"></i> Print</button>
+            </div>
+          </div>
+
+          <div class="column-toggle">
+            <h4>Show / Hide Columns</h4>
+            <div class="column-checkboxes" id="columnCheckboxes"></div>
+          </div>
+
+          <div class="table-wrapper">
+            <div class="table-scroll">
+              <table id="dataTable" class="data-table"></table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.4/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.21/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <script>
+    /*
+      Each uploaded file is stored as a separate dataset:
+      {
+        id: unique id,
+        name: original filename (without extension),
+        ext: extension,
+        rows: [ {col: value, ...}, ... ],
+        columns: [ {field, headerName}, ... ],
+        visibility: { field: bool },
+        selected: bool
+      }
+    */
+    const datasets = [];
+    let activeDatasetId = null;
+    let nextId = 1;
+
+    const fileUploadEl = document.getElementById("fileUpload");
+    const uploadZone = document.getElementById("uploadZone");
+    const fileListEl = document.getElementById("fileList");
+    const fileListSection = document.getElementById("fileListSection");
+    const emptyState = document.getElementById("emptyState");
+    const fileEditor = document.getElementById("fileEditor");
+    const selectAllCheckbox = document.getElementById("selectAllFiles");
+    const selectedCountEl = document.getElementById("selectedCount");
+    const toastEl = document.getElementById("toast");
+
+    // ---------- File upload (click + drag/drop) ----------
+    fileUploadEl.addEventListener("change", (e) => handleFiles(e.target.files));
+    uploadZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadZone.classList.add("dragover");
+    });
+    uploadZone.addEventListener("dragleave", () => uploadZone.classList.remove("dragover"));
+    uploadZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadZone.classList.remove("dragover");
+      handleFiles(e.dataTransfer.files);
+    });
+
+    async function handleFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const files = Array.from(fileList);
+      const promises = files.map((file) => parseFile(file));
+      const results = await Promise.all(promises);
+      results.forEach((ds) => { if (ds) datasets.push(ds); });
+      fileUploadEl.value = ""; // allow re-uploading same file
+      renderFileList();
+      if (!activeDatasetId && datasets.length > 0) {
+        setActiveDataset(datasets[0].id);
+      } else {
+        renderEditor();
+      }
+      showToast(`${results.filter(Boolean).length} file(s) added`);
+    }
+
+    function parseFile(file) {
+      const ext = file.name.split(".").pop().toLowerCase();
+      const baseName = file.name.replace(/\.[^.]+$/, "");
+      return new Promise((resolve) => {
+        if (ext === "csv") {
+          Papa.parse(file, {
+            header: true,
+            skipEmptyLines: true,
+            complete: (result) => {
+              resolve(buildDataset(baseName, ext, result.data));
+            },
+          });
+        } else if (ext === "xlsx" || ext === "xls") {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: "array" });
+            const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+            const jsonData = XLSX.utils.sheet_to_json(worksheet);
+            resolve(buildDataset(baseName, ext, jsonData));
+          };
+          reader.readAsArrayBuffer(file);
+        } else {
+          alert(`Unsupported file type: ${file.name}`);
+          resolve(null);
+        }
+      });
+    }
+
+    function buildDataset(name, ext, rows) {
+      const headers = [...new Set(rows.flatMap((r) => Object.keys(r || {})))];
+
+      // Apply same default column reorder/visibility as original
+      const remaining = headers.filter(
+        (h) => h !== "created_time" && h !== "full_name" && h !== "full name" && h !== "phone_number" && h !== "city"
+      );
+      const hasFullName = headers.includes("full_name") || headers.includes("full name");
+      const reordered = [
+        ...(headers.includes("created_time") ? ["created_time"] : []),
+        ...(hasFullName ? ["merged_full_name"] : []),
+        ...(headers.includes("phone_number") ? ["phone_number"] : []),
+        ...(headers.includes("city") ? ["city"] : []),
+        ...remaining,
+      ];
+
+      const columns = reordered.map((h) =>
+        h === "merged_full_name"
+          ? { field: "merged_full_name", headerName: "Full Name" }
+          : { field: h, headerName: h }
+      );
+
+      const visibility = columns.reduce((acc, col) => {
+        acc[col.field] = ["created_time", "merged_full_name", "phone_number", "city"].includes(col.field);
+        return acc;
+      }, {});
+
+      // If none of the defaults exist, show everything
+      if (!Object.values(visibility).some(Boolean)) {
+        columns.forEach((c) => (visibility[c.field] = true));
+      }
+
+      return {
+        id: nextId++,
+        name,
+        ext,
+        rows,
+        columns,
+        visibility,
+        selected: true, // selected by default for easy bulk action
+      };
+    }
+
+    // ---------- File list rendering ----------
+    function renderFileList() {
+      fileListEl.innerHTML = "";
+      if (datasets.length === 0) {
+        fileListSection.style.display = "none";
+        return;
+      }
+      fileListSection.style.display = "block";
+
+      datasets.forEach((ds) => {
+        const li = document.createElement("li");
+        li.className = "file-item" + (ds.id === activeDatasetId ? " active" : "");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = ds.selected;
+        checkbox.addEventListener("click", (e) => e.stopPropagation());
+        checkbox.addEventListener("change", () => {
+          ds.selected = checkbox.checked;
+          updateSelectionUI();
+        });
+
+        const iconDiv = document.createElement("div");
+        iconDiv.className = "file-icon";
+        const iconClass = ds.ext === "csv" ? "fa-file-csv" : "fa-file-excel";
+        iconDiv.innerHTML = `<i class="fas ${iconClass}"></i>`;
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "file-body";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "file-name";
+        nameSpan.textContent = ds.name + "." + ds.ext;
+        nameSpan.title = ds.name + "." + ds.ext;
+
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "file-meta";
+        metaSpan.textContent = `${ds.rows.length} rows · ${ds.columns.length} cols`;
+
+        bodyDiv.appendChild(nameSpan);
+        bodyDiv.appendChild(metaSpan);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "ghost remove-btn";
+        removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+        removeBtn.title = "Remove this file";
+        removeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          removeDataset(ds.id);
+        });
+
+        li.appendChild(checkbox);
+        li.appendChild(iconDiv);
+        li.appendChild(bodyDiv);
+        li.appendChild(removeBtn);
+
+        li.addEventListener("click", () => setActiveDataset(ds.id));
+
+        fileListEl.appendChild(li);
+      });
+
+      updateSelectionUI();
+    }
+
+    function updateSelectionUI() {
+      const total = datasets.length;
+      const selected = datasets.filter((d) => d.selected).length;
+      selectAllCheckbox.checked = total > 0 && selected === total;
+      selectAllCheckbox.indeterminate = selected > 0 && selected < total;
+      selectedCountEl.textContent = `${selected}/${total} selected`;
+    }
+
+    selectAllCheckbox.addEventListener("change", () => {
+      const check = selectAllCheckbox.checked;
+      datasets.forEach((d) => (d.selected = check));
+      renderFileList();
+    });
+
+    function removeDataset(id) {
+      const idx = datasets.findIndex((d) => d.id === id);
+      if (idx === -1) return;
+      datasets.splice(idx, 1);
+      if (activeDatasetId === id) {
+        activeDatasetId = datasets[0] ? datasets[0].id : null;
+      }
+      renderFileList();
+      renderEditor();
+    }
+
+    document.getElementById("bulkRemoveBtn").addEventListener("click", () => {
+      const selected = datasets.filter((d) => d.selected);
+      if (selected.length === 0) {
+        alert("No files selected.");
+        return;
+      }
+      if (!confirm(`Remove ${selected.length} selected file(s)?`)) return;
+      for (let i = datasets.length - 1; i >= 0; i--) {
+        if (datasets[i].selected) datasets.splice(i, 1);
+      }
+      if (!datasets.find((d) => d.id === activeDatasetId)) {
+        activeDatasetId = datasets[0] ? datasets[0].id : null;
+      }
+      renderFileList();
+      renderEditor();
+    });
+
+    // ---------- Active dataset editor ----------
+    function setActiveDataset(id) {
+      activeDatasetId = id;
+      renderFileList();
+      renderEditor();
+    }
+
+    function getActive() {
+      return datasets.find((d) => d.id === activeDatasetId);
+    }
+
+    function renderEditor() {
+      const ds = getActive();
+      if (!ds) {
+        emptyState.style.display = "block";
+        fileEditor.style.display = "none";
+        return;
+      }
+      emptyState.style.display = "none";
+      fileEditor.style.display = "block";
+      document.getElementById("activeFileName").textContent = ds.name + "." + ds.ext;
+      document.getElementById("activeFileMeta").textContent =
+        `${ds.rows.length} rows · ${ds.columns.length} columns`;
+      renderColumnVisibility(ds);
+      renderTable(ds);
+    }
+
+    function convertSerializedTime(serializedTime) {
+      if (!serializedTime || isNaN(serializedTime)) return serializedTime || "";
+      const baseDate = new Date("1899-12-30T00:00:00Z");
+      const convertedDate = new Date(baseDate.getTime() + serializedTime * 24 * 60 * 60 * 1000);
+      if (isNaN(convertedDate.getTime())) return "";
+      return convertedDate.toLocaleString("en-IN", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true,
+      });
+    }
+
+    function renderTable(ds) {
+      const table = document.getElementById("dataTable");
+      table.innerHTML = "";
+
+      const headerRow = document.createElement("tr");
+      ds.columns.forEach((col) => {
+        if (ds.visibility[col.field]) {
+          const th = document.createElement("th");
+          th.textContent = col.headerName;
+          headerRow.appendChild(th);
+        }
+      });
+      table.appendChild(headerRow);
+
+      ds.rows.forEach((row, rowIndex) => {
+        const tr = document.createElement("tr");
+        ds.columns.forEach((col) => {
+          if (!ds.visibility[col.field]) return;
+          const td = document.createElement("td");
+          if (col.field === "merged_full_name") {
+            td.textContent = row["full_name"] || row["full name"] || "";
+          } else if (col.field === "created_time" && row[col.field]) {
+            td.textContent = convertSerializedTime(row[col.field]);
+          } else {
+            td.textContent = row[col.field] != null ? row[col.field] : "";
+          }
+          td.contentEditable = true;
+          td.addEventListener("input", (event) => {
+            const newValue = event.target.textContent.trim();
+            if (col.field === "merged_full_name") {
+              if (row["full_name"] !== undefined) ds.rows[rowIndex]["full_name"] = newValue;
+              else ds.rows[rowIndex]["full name"] = newValue;
+            } else {
+              ds.rows[rowIndex][col.field] = newValue;
+            }
+          });
+          tr.appendChild(td);
+        });
+        table.appendChild(tr);
+      });
+    }
+
+    function renderColumnVisibility(ds) {
+      const container = document.getElementById("columnCheckboxes");
+      container.innerHTML = "";
+      ds.columns.forEach((col) => {
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = ds.visibility[col.field];
+        checkbox.addEventListener("change", () => {
+          ds.visibility[col.field] = checkbox.checked;
+          renderTable(ds);
+        });
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(" " + col.headerName));
+        container.appendChild(label);
+      });
+    }
+
+    // ---------- Export helpers (per dataset) ----------
+    function buildExportRows(ds) {
+      return ds.rows.map((row) => {
+        const filteredRow = {};
+        ds.columns.forEach((col) => {
+          if (!ds.visibility[col.field]) return;
+          if (col.field === "merged_full_name") {
+            filteredRow[col.headerName] = row["full_name"] || row["full name"] || "";
+          } else if (col.field === "created_time") {
+            filteredRow[col.headerName] = convertSerializedTime(row[col.field]);
+          } else {
+            filteredRow[col.headerName] = row[col.field] != null ? row[col.field] : "";
+          }
+        });
+        return filteredRow;
+      });
+    }
+
+    function exportDatasetXLS(ds) {
+      const rows = buildExportRows(ds);
+      const worksheet = XLSX.utils.json_to_sheet(rows);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Leads");
+      XLSX.writeFile(workbook, `${ds.name}.xls`);
+    }
+
+    function exportDatasetPDF(ds) {
+      const doc = getDatasetPDFDoc(ds);
+      doc.save(`${ds.name}.pdf`);
+    }
+
+    function getDatasetXLSArray(ds) {
+      const rows = buildExportRows(ds);
+      const worksheet = XLSX.utils.json_to_sheet(rows);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Leads");
+      return XLSX.write(workbook, { bookType: 'xls', type: 'array' });
+    }
+
+    function getDatasetPDFDoc(ds) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ format: "a4" });
+      const visibleCols = ds.columns.filter((col) => ds.visibility[col.field]);
+      const head = [visibleCols.map((c) => c.headerName)];
+      const body = ds.rows.map((row) =>
+        visibleCols.map((col) => {
+          if (col.field === "merged_full_name") return row["full_name"] || row["full name"] || "";
+          if (col.field === "created_time") return convertSerializedTime(row[col.field]);
+          return row[col.field] != null ? row[col.field] : "";
+        })
+      );
+      doc.text(`Leads from ${ds.name}`, 14, 15);
+      doc.autoTable({
+        head, body, startY: 25, theme: "grid",
+        styles: { fontSize: 8, cellPadding: 2, overflow: "linebreak", textColor: 0 },
+        headStyles: { fillColor: [0, 0, 0], textColor: 255, fontStyle: "bold" },
+        didDrawPage: function () {
+          const str = "Page " + doc.internal.getNumberOfPages();
+          doc.setFontSize(10);
+          doc.text(str, doc.internal.pageSize.width - 20, doc.internal.pageSize.height - 10, { align: "right" });
+        },
+      });
+      return doc;
+    }
+
+    function printDataset(ds) {
+      const visibleCols = ds.columns.filter((col) => ds.visibility[col.field]);
+      const title = `Leads from ${ds.name}`;
+      const printWindow = window.open("", "", "width=800,height=600");
+      let html = `
+          <html><head><title>${title}</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            h1 { color: #333; text-align: center; margin-bottom: 20px; }
+            table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+            table, th, td { border: 1px solid black; }
+            th, td { padding: 8px; text-align: left; font-size: 10px; }
+            th { background-color: #007bff; color: white; }
+          </style></head><body>
+          <h1>${title}</h1>
+          <table><thead><tr>`;
+      visibleCols.forEach((c) => (html += `<th>${escapeHtml(c.headerName)}</th>`));
+      html += `</tr></thead><tbody>`;
+      ds.rows.forEach((row) => {
+        html += "<tr>";
+        visibleCols.forEach((col) => {
+          let val;
+          if (col.field === "merged_full_name") val = row["full_name"] || row["full name"] || "";
+          else if (col.field === "created_time") val = convertSerializedTime(row[col.field]);
+          else val = row[col.field] != null ? row[col.field] : "";
+          html += `<td>${escapeHtml(String(val))}</td>`;
+        });
+        html += "</tr>";
+      });
+      html += `</tbody></table></body></html>`;
+      printWindow.document.write(html);
+      printWindow.document.close();
+      printWindow.print();
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    // ---------- Single-file export buttons (active file) ----------
+    document.getElementById("exportCSVButton").addEventListener("click", () => {
+      const ds = getActive(); if (!ds) return;
+      exportDatasetXLS(ds);
+    });
+    document.getElementById("exportPDFButton").addEventListener("click", () => {
+      const ds = getActive(); if (!ds) return;
+      exportDatasetPDF(ds);
+    });
+    document.getElementById("exportPrintPDFButton").addEventListener("click", () => {
+      const ds = getActive(); if (!ds) return;
+      printDataset(ds);
+    });
+
+    // ---------- Bulk download (Separate files) ----------
+    document.getElementById("bulkXlsBtn").addEventListener("click", async () => {
+      const selected = datasets.filter((d) => d.selected);
+      if (selected.length === 0) { alert("No files selected."); return; }
+      
+      showToast(`Downloading ${selected.length} XLS file(s) separately...`);
+      
+      for (let i = 0; i < selected.length; i++) {
+        const ds = selected[i];
+        // Thoda delay add kariye jethi browser multi-download block na kare
+        setTimeout(() => {
+          exportDatasetXLS(ds);
+        }, i * 800); 
+      }
+    });
+
+    document.getElementById("bulkPdfBtn").addEventListener("click", async () => {
+      const selected = datasets.filter((d) => d.selected);
+      if (selected.length === 0) { alert("No files selected."); return; }
+      
+      showToast(`Downloading ${selected.length} PDF file(s) separately...`);
+      
+      for (let i = 0; i < selected.length; i++) {
+        const ds = selected[i];
+        setTimeout(() => {
+          exportDatasetPDF(ds);
+        }, i * 800);
+      }
+    });
+
+    // ---------- Toast ----------
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    // ---------- Mobile sidebar toggle ----------
+    const mobileToggleBtn = document.getElementById("mobileToggle");
+    const sidebarEl = document.getElementById("sidebar");
+    if (mobileToggleBtn) {
+      mobileToggleBtn.addEventListener("click", () => {
+        sidebarEl.classList.toggle("collapsed");
+      });
+    }
+  </script>
+</body>
+
+</html>
